@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>NovaSkill — свой отдел продаж: интерактивный отчёт</title>
+<meta name="description" content="Интерактивный лендинг-отчёт: стоит ли NovaSkill переходить от аутсорсингового отдела продаж к собственной команде и какой штат для этого нужен.">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="#top">
+      <span class="brand__mark" aria-hidden="true">NS</span>
+      <span class="brand__text">NovaSkill<em>отчёт для решения</em></span>
+    </a>
+    <nav class="topnav" aria-label="Разделы отчёта">
+      <a href="#dynamics">Динамика</a>
+      <a href="#funnel">Воронка</a>
+      <a href="#load">Нагрузка</a>
+      <a href="#staff">Штат</a>
+      <a href="#decision">Решение</a>
+    </nav>
+    <button class="btn btn--sm btn--accent" type="button" data-open-reco>
+      Показать рекомендацию
+    </button>
+  </div>
+</header>
+
+<noscript>
+  <p class="noscript">
+    Переключатели и слайдер требуют JavaScript — без него весь текст отчёта и цифры читаются,
+    но сценарии не пересчитываются.
+  </p>
+</noscript>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <div class="wrap hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow eyebrow--light">Задача №1 · EdTech · июнь—август 2026</p>
+        <h1>Свой отдел продаж: <span class="mark">да</span>, но не ради экономии</h1>
+        <p class="lede">
+          За лето поток тёплых контактов вырос на 91%, 64% обращений приходит между 18:30 и 22:30,
+          а медиана первого ответа — 8 ч 40 мин. Ниже — сколько менеджеров нужно, чтобы закрыть
+          поток в его реальном расписании, и что делать дальше.
+        </p>
+        <div class="hero__actions">
+          <button class="btn btn--accent btn--lg" type="button" data-open-reco>
+            Показать рекомендацию
+          </button>
+          <a class="btn btn--ghost btn--lg" href="#dynamics">Смотреть данные</a>
+        </div>
+      </div>
+      <aside class="verdict" aria-labelledby="verdict-title">
+        <p class="verdict__label" id="verdict-title">Управленческий вывод</p>
+        <p class="verdict__main">
+          Переходить стоит — но в два шага: сначала вечерняя смена и SLA, потом полный вывод подрядчика.
+        </p>
+        <ul class="verdict__list">
+          <li><b>Штат ≈ подрядчику.</b> 10 человек в базе + резерв ≈ 13 против 12 сейчас.</li>
+          <li><b>Выигрыш не в ФОТ,</b> а в расписании смен, скорости ответа и конверсии горячих заявок.</li>
+          <li><b>Пики закрываем пулом,</b> а не штатом: в дни запуска нужно до 27 человек на сутки.</li>
+        </ul>
+        <a class="verdict__link" href="#decision">План пилота на 8 недель <span aria-hidden="true">→</span></a>
+      </aside>
+    </div>
+    <div class="wrap">
+      <dl class="kpi-strip">
+        <div class="kpi-strip__item">
+          <dt>Тёплых контактов в день</dt>
+          <dd>176 <span class="delta delta--up">+91% к июню</span></dd>
+        </div>
+        <div class="kpi-strip__item">
+          <dt>Горячих заявок в день</dt>
+          <dd>18 <span class="delta delta--up">×2 к июню</span></dd>
+        </div>
+        <div class="kpi-strip__item">
+          <dt>Медиана первого касания</dt>
+          <dd>8 ч 40 мин <span class="delta delta--bad">цель ≤ 15 мин</span></dd>
+        </div>
+        <div class="kpi-strip__item">
+          <dt>Отвечают за 15 минут</dt>
+          <dd>6% <span class="delta delta--bad">34% — за 3 часа</span></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 01 · ДИНАМИКА -->
+  <section class="section section--first" id="dynamics" aria-labelledby="dynamics-title">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow"><span class="eyebrow__num">01</span> Динамика</p>
+        <h2 id="dynamics-title">Поток вырос вдвое за одно лето</h2>
+        <p class="section__sub">
+          Переключайте период — KPI и график пересчитываются. Все значения — в среднем за день.
+        </p>
+      </header>
+
+      <div class="switch" role="group" aria-label="Выбор периода">
+        <button class="switch__btn" type="button" data-month="june" aria-pressed="false">Июнь</button>
+        <button class="switch__btn" type="button" data-month="july" aria-pressed="false">Июль</button>
+        <button class="switch__btn" type="button" data-month="august" aria-pressed="true">Август</button>
+      </div>
+
+      <div class="dyn">
+        <div class="panel">
+          <div class="period-kpis" id="periodKpis"></div>
+          <p class="panel__note" id="periodNote"></p>
+        </div>
+
+        <figure class="chart-card">
+          <figcaption class="chart-card__cap">
+            <span class="chart-card__title">Поток обращений по месяцам</span>
+            <span class="legend">
+              <span class="legend__item"><i class="swatch swatch--warm"></i>тёплые контакты</span>
+              <span class="legend__item"><i class="swatch swatch--hot"></i>горячие заявки</span>
+            </span>
+          </figcaption>
+          <div class="chart" id="chartMonths" aria-hidden="true"></div>
+          <p class="sr-only" id="chartAlt" aria-live="polite"></p>
+        </figure>
+      </div>
+
+      <div class="callout callout--amber">
+        <p class="callout__title">Дни запуска — отдельный режим, а не «средний день»</p>
+        <div class="callout__grid">
+          <p><b>420</b>новых контактов в день на запуске</p>
+          <p><b>690</b>контактов в пиковый день</p>
+          <p><b>86</b>горячих заявок в пиковый день</p>
+          <p><b>2 дня</b>длится пиковая нагрузка</p>
+        </div>
+        <p class="callout__foot">
+          На запуске полезной работы нужно ≈115 ч в сутки, в пик — ≈188 ч: это 17 и 27 менеджеров
+          соответственно. Держать такой штат постоянно бессмысленно — пики закрываются внешним пулом
+          и подрядчиком, а базовый поток — своей командой.
+        </p>
+      </div>
+    </div>
+  </section>
+  <!-- 02 · ВОРОНКА -->
+  <section class="section" id="funnel" aria-labelledby="funnel-title">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow"><span class="eyebrow__num">02</span> Воронка</p>
+        <h2 id="funnel-title">Из 100 обращений до оплаты доходят 7 тёплых и 43 горячих</h2>
+        <p class="section__sub">
+          Переключайте базу воронки: 100 тёплых контактов или 100 горячих заявок.
+        </p>
+      </header>
+
+      <div class="switch" role="group" aria-label="Выбор воронки">
+        <button class="switch__btn" type="button" data-funnel="warm" aria-pressed="true">Тёплые контакты</button>
+        <button class="switch__btn" type="button" data-funnel="hot" aria-pressed="false">Горячие заявки</button>
+      </div>
+
+      <div class="funnel">
+        <div class="funnel__bars" id="funnelBars"></div>
+        <div class="funnel__side">
+          <p class="funnel__badge" id="funnelBadge"></p>
+          <p class="funnel__insight" id="funnelInsight" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="triple">
+        <div class="triple__item triple__item--bad">
+          <b>8 ч 40 мин</b>
+          <span>медиана первого касания</span>
+        </div>
+        <div class="triple__item">
+          <b>6%</b>
+          <span>получают ответ за 15 минут</span>
+        </div>
+        <div class="triple__item">
+          <b>65%</b>
+          <span>сообщений сначала обрабатывает автоматика</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- 03 · НАГРУЗКА -->
+  <section class="section" id="load" aria-labelledby="load-title">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow"><span class="eyebrow__num">03</span> Нагрузка и команда</p>
+        <h2 id="load-title">Мощности хватает — не хватает расписания</h2>
+        <p class="section__sub">
+          Подрядчик закрывает суточный объём работы, но 64% потока приходит в четыре вечерних часа.
+          Именно там и рвётся скорость ответа.
+        </p>
+      </header>
+
+      <div class="facts">
+        <div class="fact"><b>12</b><span>менеджеров в штате подрядчика</span></div>
+        <div class="fact"><b>9,2</b><span>в среднем в смене</span></div>
+        <div class="fact"><b>96</b><span>попыток звонка в день на менеджера</span></div>
+        <div class="fact"><b>118</b><span>сообщений в день на менеджера</span></div>
+        <div class="fact"><b>128 мин</b><span>на телефоне, включая гудки</span></div>
+        <div class="fact"><b>6,2 ч</b><span>зафиксированной активности</span></div>
+      </div>
+
+      <figure class="daycard">
+        <figcaption>
+          <span class="daycard__title">Когда приходит поток</span>
+          <span class="daycard__hint">ширина — часы, высота — плотность обращений</span>
+        </figcaption>
+        <div class="daycard__plot" aria-hidden="true">
+          <div class="daycol" style="--w:76.8%;--h:26px">
+            <span class="daycol__lab daycol__lab--muted">36% за 20 часов</span>
+          </div>
+          <div class="daycol daycol--peak" style="--w:16.4%;--h:104px">
+            <span class="daycol__lab">64% за 4 часа</span>
+          </div>
+          <div class="daycol" style="--w:6.1%;--h:10px"></div>
+        </div>
+        <div class="daycard__axis" aria-hidden="true">
+          <span>00:00</span><span>18:30</span><span>22:30</span><span>24:00</span>
+        </div>
+        <p class="daycard__note">
+          36% обращений распределены на 20 часов, 64% — на четыре. Плотность потока в окне
+          18:30–22:30 примерно в 9 раз выше, чем в остальное время суток.
+        </p>
+      </figure>
+
+      <div class="loadpanel">
+        <div class="loadpanel__control">
+          <p class="loadpanel__kicker">Сценарий: менеджеров в смене</p>
+          <p class="loadpanel__value"><output id="shiftValue" for="shiftRange">9,2</output><span>чел.</span></p>
+          <input class="range" type="range" id="shiftRange" min="5" max="14" step="0.1" value="9.2"
+                 aria-label="Менеджеров в смене" aria-describedby="loadSummary">
+          <div class="range__scale" aria-hidden="true">
+            <span>5</span><span>7</span><span>9</span><span>11</span><span>14</span>
+          </div>
+          <div class="chips" role="group" aria-label="Быстрый выбор сценария">
+            <button class="chip" type="button" data-shift="6">6</button>
+            <button class="chip" type="button" data-shift="7">7 · минимум</button>
+            <button class="chip" type="button" data-shift="8">8</button>
+            <button class="chip" type="button" data-shift="9.2" aria-pressed="true">9,2 · сейчас</button>
+            <button class="chip" type="button" data-shift="11">11</button>
+          </div>
+        </div>
+
+        <div class="loadpanel__result">
+          <div class="status" id="shiftStatus" aria-live="polite">
+            <span class="status__dot" aria-hidden="true"></span>
+            <span class="status__text">Резерв</span>
+          </div>
+          <dl class="loadrows" id="loadRows"></dl>
+          <div class="meter" aria-hidden="true">
+            <div class="meter__fill" id="loadMeterFill"></div>
+            <span class="meter__mark" style="left:85%"></span>
+            <span class="meter__mark" style="left:100%"></span>
+          </div>
+          <p class="meter__cap" id="loadSummary"></p>
+        </div>
+      </div>
+
+      <div class="callout callout--mint">
+        <p class="callout__title">Почему медиана первого ответа — 8 ч 40 мин</p>
+        <p class="callout__foot">
+          64% от 48 полезных часов — это ≈30,7 ч работы внутри четырёхчасового окна, то есть
+          ≈7,7 менеджера одновременно. Если 9,2 человека распределены по всему дню, в окне
+          одновременно оказывается примерно 3 человека: очередь накапливается на несколько часов.
+          Численность здесь не помогает — помогает смена, поставленная на вечер.
+        </p>
+      </div>
+    </div>
+  </section>
+  <!-- 04 · ШТАТ -->
+  <section class="section" id="staff" aria-labelledby="staff-title">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow"><span class="eyebrow__num">04</span> Расчёт штата</p>
+        <h2 id="staff-title">10 человек в базе, 13 — с резервом</h2>
+        <p class="section__sub">
+          Считаем от часов, а не «на глазок»: 48 ч полезной работы в сутки, 7 ч полезной работы
+          с одного менеджера за смену, отдел работает 7 дней в неделю.
+        </p>
+      </header>
+
+      <div class="switch" role="group" aria-label="График сотрудника">
+        <button class="switch__btn" type="button" data-schedule="5-2" aria-pressed="true">График 5/2</button>
+        <button class="switch__btn" type="button" data-schedule="6-1" aria-pressed="false">6 смен в неделю</button>
+      </div>
+
+      <div class="staff">
+        <ol class="staff__steps" id="staffSteps" aria-live="polite"></ol>
+        <aside class="staff__side">
+          <p class="staff__side-title">Свой штат против подрядчика</p>
+          <ul class="compare" id="staffCompare"></ul>
+          <p class="staff__note" id="staffNote"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · РЕШЕНИЕ -->
+  <section class="section" id="decision" aria-labelledby="decision-title">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow"><span class="eyebrow__num">05</span> Решение</p>
+        <h2 id="decision-title">Пилот на 8 недель, потом полный вывод</h2>
+        <p class="section__sub">
+          Переход не отменяет подрядчика сразу: сначала проверяем на цифрах, что свои смены
+          действительно закрывают вечернее окно и SLA.
+        </p>
+      </header>
+
+      <ol class="plan">
+        <li class="plan__item">
+          <p class="plan__week">Недели 1–2</p>
+          <p class="plan__title">Вечерняя смена своими руками</p>
+          <p class="plan__text">
+            4 человека на графике 14:30–22:30, горячие заявки идут к ним в первую очередь.
+            Подрядчик продолжает закрывать день. KPI — медиана первого ответа.
+          </p>
+        </li>
+        <li class="plan__item">
+          <p class="plan__week">Недели 3–6</p>
+          <p class="plan__title">Найм до базового штата</p>
+          <p class="plan__text">
+            Выходим на 10 человек (5/2) и 7 менеджеров в смене, вводим SLA ≤ 15 мин для горячих
+            и ≤ 3 ч для тёплых, чиним роутинг: сначала человек, потом автоматика.
+          </p>
+        </li>
+        <li class="plan__item">
+          <p class="plan__week">Недели 7–8</p>
+          <p class="plan__title">Сверка воронки и решение</p>
+          <p class="plan__text">
+            Сравниваем конверсию своего и подрядного контура на одинаковом потоке. Если своя
+            команда не хуже — переводим 100% потока и оставляем пул на дни запуска.
+          </p>
+        </li>
+      </ol>
+
+      <div class="decision__grid">
+        <div class="panel">
+          <p class="panel__title">KPI пилота</p>
+          <ul class="ticks">
+            <li>медиана первого ответа ≤ 20 мин, для горячих — ≤ 15 мин;</li>
+            <li>≥ 70% обращений с ответом в течение 15 минут (сейчас 6%);</li>
+            <li>конверсия горячих в оплату не ниже 43% из 100 заявок;</li>
+            <li>64% вечернего потока обработано в тот же день, а не утром.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <p class="panel__title">Риски и что делать, если не переходить</p>
+          <ul class="ticks ticks--warn">
+            <li>найм и адаптация: 2–3 недели до 7 полезных часов на человека;</li>
+            <li>в переходный период возможна просадка конверсии — держим подрядчика на дне;</li>
+            <li>после августа поток может остыть: не набираем «пиковый» штат в зиму.</li>
+            <li>если остаёмся у подрядчика — фиксируем в договоре SLA на вечернее окно
+              и приоритет горячих заявок. Без этого медиана 8 ч 40 мин не сдвинется.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="decision__cta">
+        <p class="decision__cta-text">
+          Итог: переход оправдан не экономией на людях, а управляемостью скорости. Штат —
+          10 человек + резерв, старт — вечерняя смена на пилоте.
+        </p>
+        <button class="btn btn--accent btn--lg" type="button" data-open-reco>
+          Показать рекомендацию
+        </button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__col">
+      <p class="footer__title">Допущения расчёта</p>
+      <ul class="footer__list">
+        <li>48 ч полезной работы в сутки, 7 ч с менеджера за смену, отдел работает 7 дней в неделю.</li>
+        <li>Базовый штат: 6,9 × 7/5 ≈ 9,6 → <b>10 человек</b> (5/2); при 6 сменах 6,9 × 7/6 ≈ 8,0 → <b>8 человек</b>.</li>
+        <li>Резерв +25% — отпуска, болезни и пики запусков.</li>
+        <li>Оплаты в день — оценка по воронке: заказ оформляют 18% тёплых и 61% горячих, оплачивают за 14 дней 7% и 43%.</li>
+        <li>«На линии в вечернем окне» — оценка из условия «64% потока в 18:30–22:30».</li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <p class="footer__title">Что добавил бы следующим шагом</p>
+      <ul class="footer__list">
+        <li>Стоимость полезного часа своего и подрядного отдела — полная экономика решения.</li>
+        <li>Подключение к CRM и телефонии: живые данные вместо месячных средних.</li>
+        <li>Двухнедельное A/B-сравнение конверсии на одном потоке.</li>
+        <li>Сценарий «поток падает на 30%»: когда штат становится дороже аутсорса.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer__bottom">
+    <p>NovaSkill · задание №1 · цифры вымышлены и взяты из брифа</p>
+    <p>Без фреймворков и CDN: HTML + CSS + 300 строк JS, адаптив от 360 px</p>
+  </div>
+</footer>
+
+<dialog class="modal" id="recoDialog" aria-labelledby="recoTitle">
+  <div class="modal__box">
+    <header class="modal__head">
+      <p class="eyebrow"><span class="eyebrow__num">→</span> Рекомендация</p>
+      <button class="modal__close" type="button" data-close-reco aria-label="Закрыть рекомендацию">×</button>
+      <h2 id="recoTitle">Переходить — да, в два шага</h2>
+    </header>
+
+    <div class="modal__body">
+      <p class="modal__lead">
+        Своя команда нужна не для экономии на людях, а чтобы управлять расписанием и скоростью
+        ответа. Численность почти не меняется: 10 человек в базе + резерв = 13 против 12 у подрядчика.
+      </p>
+
+      <div class="modal__cols">
+        <section>
+          <h3>Три причины переходить</h3>
+          <ul class="ticks">
+            <li><b>64% потока — вечер.</b> Своя смена 14:30–22:30 закрывает окно, подрядчик
+              с распределённым графиком — нет.</li>
+            <li><b>SLA вместо медианы 8 ч 40 мин.</b> Внутри компании SLA и приоритет горячих
+              заявок внедряются за недели, в договоре с подрядчиком — за месяцы.</li>
+            <li><b>Горячие заявки дороже.</b> 43 оплаты из 100 заявок против 7 из 100 тёплых
+              контактов: скорость на этом сегменте окупает штат.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Что сделать в первые 8 недель</h3>
+          <ol class="modal__ol">
+            <li>4 менеджера на вечернюю смену, замер медианы первого ответа.</li>
+            <li>Найм до 10 человек, регламент SLA и роутинг «человек раньше автоматики».</li>
+            <li>Сверка воронки на одинаковом потоке, затем полный вывод подрядчика.</li>
+            <li>Пул из 3–5 человек под дни запусков: 17–27 менеджеров на 2 дня в штат не берём.</li>
+          </ol>
+        </section>
+      </div>
+
+      <div class="modal__numbers">
+        <div><b>10</b><span>человек в базе, график 5/2</span></div>
+        <div><b>13</b><span>с резервом на отпуска и пики</span></div>
+        <div><b>≤ 15 мин</b><span>целевой SLA для горячих</span></div>
+      </div>
+
+      <p class="modal__foot">
+        Если переход пока откладывается — обязательный минимум: вписать в договор с подрядчиком
+        SLA на вечернее окно, приоритет горячих заявок и отказ от «сначала автоматика».
+        Без этого медиана 8 ч 40 мин не сдвинется, и поток продолжит расти в узкое окно.
+      </p>
+    </div>
+
+    <footer class="modal__actions">
+      <a class="btn btn--accent" href="#staff" data-close-reco>К расчёту штата</a>
+      <button class="btn" type="button" data-close-reco>Закрыть</button>
+    </footer>
+  </div>
+</dialog>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
