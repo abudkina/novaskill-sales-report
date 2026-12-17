@@ -11,7 +11,7 @@
  */
 
 const SHEET_NAME = 'Задача 2';
-const SPREADSHEET_ID = ''; // пусто = таблица, к которой привязан скрипт
+const SPREADSHEET_ID = '1NadifdkrKXRkCJpeujJb3dbn5MP0bn_QX0nLOXTp1vU';
 
 function getSheet_() {
   const ss = SPREADSHEET_ID

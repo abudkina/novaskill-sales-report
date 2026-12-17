@@ -1,0 +1,9 @@
+# секреты и локальные артефакты — в репозиторий не попадают
+.env.local
+.env
+node_modules/
+task2/emails.csv
+task2/*.log
+*.log
+.DS_Store
+Thumbs.db
