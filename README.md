@@ -3,6 +3,9 @@
 Одностраничный отчёт для коммерческого директора: стоит ли NovaSkill переходить от аутсорсингового
 отдела продаж к собственной команде и какой штат для этого нужен.
 
+**Живая страница:** https://abudkina.github.io/novaskill-sales-report/
+**Исходный код:** https://github.com/abudkina/novaskill-sales-report
+
 **Стек:** HTML + CSS + vanilla JS. Без сборки, без зависимостей, без CDN и без бэкенда —
 страница работает офлайн, открывается двойным кликом и публикуется на любом статическом хостинге.
 
@@ -75,13 +78,23 @@ node tools/smoke-test.mjs           # 48 проверок: клики по вс�
 Адаптив проверен в headless Chrome на 1440 и 360 px: перестроение сеток, отсутствие
 горизонтального скролла, читаемые подписи графиков.
 
-## Как опубликовать (без регистрации, ссылка из задания)
+## Публикация
 
-Любой статический хостинг, все работают с папкой целиком:
+Страница уже опубликована на **GitHub Pages**:
+**https://abudkina.github.io/novaskill-sales-report/** (репозиторий `abudkina/novaskill-sales-report`,
+ветка `main`, корень, файл `.nojekyll` отключает Jekyll). Сборка занимает ~30 секунд после пуша.
 
-1. **Netlify Drop** — перетащить папку `d:\Test1` на `app.netlify.com/drop`, получить ссылку.
-2. **GitHub Pages** — запушить репозиторий, Settings → Pages → Deploy from branch (root).
-3. **Cloudflare Pages** — Direct Upload папки.
+Обновление страницы:
+
+```powershell
+cd d:\Test1
+git add -A
+git commit -m "правки отчёта"
+git push          # Pages пересоберётся автоматически
+```
+
+Альтернативы, если нужен другой URL: **Netlify Drop** (перетащить папку на `app.netlify.com/drop`)
+или **Cloudflare Pages** (Direct Upload).
 
 Ссылку и короткий вывод (2–4 предложения) нужно вставить в Google-форму из задания.
 
